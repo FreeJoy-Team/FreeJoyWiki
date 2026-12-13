@@ -22,6 +22,8 @@ In [Button Config](Buttons-configuration.md), assign **Encoder A** and **Encoder
 
 In **Encoders**, check the input pair and choose **Encoder type**. Write to the device. Opposite directions should trigger different logical buttons. If the game misses steps, increase **Button Config → Timer settings → Encoder press timer**. Reduce it if pulses merge.
 
+With firmware 1.8.0, start with **Encoders polling** at 500 µs and **Buttons polling** at 2500 µs in **Button Config → Timer settings**. Encoder inputs are scanned independently. Turn the knob one detent at a time in each direction. Try **1x** for extra steps, then **2x** or **4x** if a detent produces too few. Each full A/B cycle produces 1, 2 or 4 steps respectively. For fast turns, shorten the press timer if the game receives delayed clicks. Up to four steps can wait in the queue for each encoder. Steps older than 250 ms expire. Axis counts update immediately.
+
 ![Encoders](../images/ui/encoders.png)
 
 To [drive an axis](Axis-configuration.md), set **Axis source** to **Encoder** and select encoder 1–15 in the extended settings. The fast encoder on A8 and A9 uses number 0 and drives an axis only.

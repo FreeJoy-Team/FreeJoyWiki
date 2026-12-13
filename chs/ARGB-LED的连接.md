@@ -7,7 +7,7 @@
 ![A10](../images/LARGB1.jpg)
 
 1. 在 **Pin Config** 中将 A10 设为 **LED WS2812b** 或 **LED PL9823**。如果无法选择，请检查 A8 是否用作 **LED PWM** 或 **Fast Encoder**。
-2. 打开 **LED/PWM → RGB LEDs**。在 **LEDs count** 填写灯珠数量（最多 50 颗，SimHub 模式最多 20 颗）。
+2. 打开 **LED/PWM → RGB LEDs**。在 **LEDs count** 填写灯珠数量（最多 50 颗，固件 1.8.0 的 SimHub 模式也支持 50 颗。固件 1.7.3 的 SimHub 模式最多支持 20 颗）。
 3. 在 **Static Color** 或 **Flow** 模式下选择一颗或多颗灯珠。使用色轮、色板或输入 **Red**、**Green**、**Blue** 数值来设置颜色。**Value** 调整所选颜色的亮度。
 
 ![RGB](../images/ui/argb.png)
