@@ -1,82 +1,69 @@
-
-
-
 [Start page](../README.md) | [Previous level](Axes-connection.md)
 
 ## Assignment of logical axes:
 
-![](../images/A2.jpg)
- 
-Like physical and logical buttons we must assign physical axes to the necessary logical axes.
+![Axes Config · X, Y, Z](../images/ui/axes.png)
 
-The name of the analog axis output is indicated in the upper left corner of the field of this axis. There can be 8 axes in total: X, Y, Z, Rx, Ry, Rz, Slider1, Slider2.
+In **Axes Config**, choose an **Axis source** for each game axis (X, Y, Z, Rx, Ry, Rz, Slider 1, Slider 2). Expand **Show extended settings** for channel, filter and deadband controls. Clear **Output** to hide an axis from the game.
 
-You can assign any physical axis to any logical axis in the "Axis source 1" field. Wherein:
-* for analog physical axes ([potentiometer](Potentiometer-connection.md) or [Hall sensors](Hall-sensors-connection.md)) the designation will be the signal contact (middle contact of the potentiometer or the signal output of the Hall sensor, in the example an analog sensor is assigned to the X axis, the signal contact of which is connected to A7)
-* for digital SPI sensors ([TLE5010/5011](TLE501x-connection.md), [MLX90393](MLX90393-connection.md), external ADCs [MCP32XX](Connecting-analog-axes-to-MCP320x.md)) - chip select contact (in the example, the MLX90393 sensor whose SC pin is connected to A15 is assigned to the Y axis)
-* for digital I2C sensors ([AS5600](AS5600-connection.md), external ADCs [ADS1115](Connecting-analog-axes-to-ADS1115.md)) - the name of the I2C interface is indicated, and field "I2C address" indicates the type of sensor and address (for [ADS1115](Connecting-analog-axes-to-ADS1115.md)) specified by connecting the ADDR pin (in the example, the external ADC [ADS1115] is assigned to the Z axis (Connecting-analog-axes-to-ADS1115.md) with address 01)
+* **X** uses the signal pin of a [potentiometer](Potentiometer-connection.md) or [Hall sensor](Hall-sensors-connection.md). The example uses A7.
+* **Y** uses the SPI chip select (CS) pin of a [TLE5010/5011](TLE501x-connection.md), [MLX90393](MLX90393-connection.md) or [MCP32XX](Connecting-analog-axes-to-MCP320x.md). Here CS is A15. Channel 1 is the second channel because numbering starts at zero.
+* **Z** uses I2C. Set **I2C address** for the [AS5600](AS5600-connection.md) or [ADS1115](Connecting-analog-axes-to-ADS1115.md). Here the ADS1115 uses address 01 and channel 0. Match the address to the ADDR wiring.
+* For a multi-channel sensor or [encoder](Encoders-connection.md), enter the number in **Chanel/Encoder**.
 
-In addition for multi-channel sensors ([MLX90393](MLX90393-connection.md)) and ADC ([ADC ADS1115](Connecting-analog-axes-to-ADS1115.md) and [MCP32XX](Connecting-analog-axes-to-MCP320x.md)) in the "Channel/Encoder" field, specify the channel number (channels are numbered from 0) from which we want to receive data. (in the example on the Y-axis, we take readings from the second channel of the sensor [MLX90393](MLX90393-connection.md), and on the Z-axis from the first channel of the external ADC [ADS1115](Connecting-analog-axes-to-ADS1115.md) with address 01).
-In case of encoder source you should specify encoder number from "Encoders" tab.
+**Raw** shows the sensor reading. **Out** shows the processed value from the controller. Click **Write to device** before testing the bars.
 
-For unused axes in the project, uncheck Output enabled.
+## Calibration
 
-The red scale "Out" shows what values ​​of the logical axis are issued to the operating system, the green scale "Raw" shows what values ​​of the physical axis the controller receives from the sensor.
+1. Click **Calibrate** and move the control through its full range in both directions. Check **Minimum** and **Maximum** and click **Stop & Save**.
+2. For a pedal with no neutral position, clear **Center**. For a wheel or stick, return to neutral and click **Set Center** to capture the current position.
+3. Click **Write to device**. Check both endpoints and the centre on the **Out** bar.
 
-## Axis calibration.
-After assigning the axes, the axes must be calibrated (to make the full stroke of the physical axis correspond to the full stroke of the logical axis).
-### Calibrate an axis without a center.
-1. Press the Start calibration button.
-1. Move the axis from one extreme position to another.
-1. Press the Stop calibration button.
-1. Uncheck the “Center” checkbox.
-1. Record calibration results to the controller.
-### Calibrate an axis with a center.
-1. Press the Start calibration button.
-1. Move the axis from one extreme position to another and leave it in the central position.
-1. Press the Stop calibration button.
-1. Record calibration results to the controller.
-### Calibration of the TLE5011 Digital Sensor with Range Offset.
-If you installed a digital sensor and when moving it from one extreme position to another, the physical value of the axes pass through zero (i.e., they grow to the maximum value, reset to zero and continue to grow from zero), it is necessary to shift the range of sensor readings:
-1. In the field of the logical axis put a daw "Offset".
-1. Set “Offset” to 180.
-1. Write settings from the controller.
-1. Check by moving the axis that now the axis does not pass through zero.
-1. If necessary, if the axis still passes through zero: correct the values ​​of the “Offset” field, repeat steps 2-5.
-1. Calibrate an axis as described above for axes with or without a center.
+If a TLE5011 reading jumps from maximum to minimum during smooth travel, open **Show extended settings**. Try **Offset** at 180°, write and retest. Adjust in 15° increments if necessary, then recalibrate.
+
 ## Additional axis settings:
 The following settings are available in the field of each logical axis:
 * Inverted - inverts the logical axis (the axis will be adjusted in the opposite direction);
 * Resolution - resolution of the axis in bits. Moreover, the number of samples per axis movement range will be 2 to the extent indicated in the Resolution field. For analog axes, as a rule, values ​​of no more than 12 make sense. For digital sensors, you can increase the resolution to 16 (65536 samples);
-* Dinamic Deadband - setting for the axis of the dynamic deadband. The dynamic deadband value is indicated in the Deadband field below. In this case, changes in the value of the axis n will not be taken into account by a value not exceeding the value of the Deadband field. To eliminate axis jitter, it makes sense to gradually increase the values ​​of the dynamic meter zone (not forgetting to write the configuration to the controller each time the value is changed) until the values ​​of the logical axis cease to change spontaneously in the absence of movement of the physical axis. When the “Dynamic deadband” box is unchecked, the specified deadband size is applied to the central deadband;
+* Dynamic deadband - setting for the axis of the dynamic deadband. The dynamic deadband value is indicated in the Deadband field below. In this case, changes in the value of the axis n will not be taken into account by a value not exceeding the value of the Deadband field. To eliminate axis jitter, it makes sense to gradually increase the values ​​of the dynamic meter zone (not forgetting to write the configuration to the controller each time the value is changed) until the values ​​of the logical axis cease to change spontaneously in the absence of movement of the physical axis. When the “Dynamic deadband” box is unchecked, the specified deadband size is applied to the central deadband;
 * Filter - a slider that allows you to specify an axis filter. It can be: Off, Level1 ... Level 7. Moreover the higher the filter value the greater the lag of the change in the values ​​of the logical axis behind the physical axis, so for critical axes it is not recommended to set the filter to a value higher than Level 3;
 * Prescaler - you can set this value from 1% to 255% to scale your axis output;
-* On the Axis Curves tab, you can specify a pattern of change in the values ​​of each logical axis from a physical one other than linear. You can use the predefined curves (linear dependence (default), exponential, inverse exponential, arbitrary curves) or edit any of these curves by moving the slider corresponding to each point up / down.
-## Combined axes functions:
-In the Function field, you can specify the method of adding / subtracting two axes.
 
-In this case, the first source is the physical axis (indicated in the Axis source 1 field (hereinafter in the AS1 formulas), the second is the logical axis (indicated in the Axis source 2 field (hereinafter in the AS2 formulas).
-The following functions are available:
-* Plus_Absolute = (AS1 + AS2) / 2
-* Plus_Relative = (AS1 + AS2) +32767
-* Minus_Absolute = (AS1-AS2) / 2
-* Minus_ Relative = (AS1-AS2) -32767
-* Equal AS1 = AS2
+## Combining axes
+
+Expand **Show extended settings** and choose a **Function** and a second logical axis in **Function axis**. **None** keeps the input independent. **Equal** copies the other axis. **Plus** adds the inputs and **Minus** subtracts the second from the first.
+
+For two pedals on a shared axis, enable **Center** and choose **Minus**. Equal pressure should give neutral. Write to the device and check **Out** with each pedal and with both together. When adding axes, check for early saturation.
+
+Here A is the current input and B is the second axis. The table shows the result before range limiting. Division truncates towards zero.
+
+| Function | Center on | Center off |
+| --- | --- | --- |
+| Plus | `A + B` | `A + B + 32767` |
+| Minus | `A / 2 - B / 2` | `A - B - 32767` |
+| Equal | `B` | `B` |
 
 ## Buttons for axis functions
 
 It is possible to set up to 3 buttons for each axis for these functions:
 
-* Down - decrement axis value by value 32768/Step_Divider
-* Up - increment axis value by value 32768/Step_Divider
+* Down - decrement axis value by value 32768/Step div
+* Up - increment axis value by value 32768/Step div
 * Reset - reset axis value modificatioin
 * Center - set current raw axis value as output 0 value
-* Function_Enable - enable combined axes function for this axis
-* Prescaler_Enable - enable prescaler for this axis
+* Function enable - enable combined axes function for this axis
+* Prescale enable - enable prescaler for this axis
 
 It is also possible to configure [converting the movement of axes to button presses](Axis-to-buttons-function.md)
 
+## Response curves
+
+![Axes Curves](../images/ui/curves.png)
+
+In **Axes Curves**, click an axis thumbnail. Hold Ctrl or toggle **Ctrl** above the profiles to select multiple axes. Drag points vertically. Flatten the middle for finer control near neutral.
+
+* Click a graph under **Curve profiles** to apply that shape to the selected axes.
+* **Set** replaces that slot with the current curve. Profiles are stored on your computer.
+* The circular arrow restores the original preset. Use **Write to device** to send the edited axes to the controller.
 
 [Start page](../README.md) | [Previous level](Axes-connection.md)
-
-

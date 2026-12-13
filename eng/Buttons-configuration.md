@@ -1,65 +1,35 @@
-
-
-
 [Start page](../README.md) | [Previous level](Buttons-connection.md)
 
-Basic definitions:
+# Map buttons
 
-* Physical button - a physically existing pair of contacts connected in some way to the controller (a single button, a button from the button matrix, a button connected to the shift register, or a toggle switch connected using one of these methods). The list of Physical buttons and their status (red - released, green - pushed) can be seen in the Physical Buttons field of the Button Config tab.
-* Logical button - information transmitted to the computer about pressing a button. A list of logical buttons, physical buttons assigned to them, button functions, and the shift modificators assigned to them is displayed in the Logical Buttons field of the Button Config tab.
+Write the pin assignments to the controller and open **Button Config**. **Physical buttons** highlights the active input in turquoise. Each row in **Logical buttons** defines an action for the game.
 
-### 3. Assignment of logical buttons (Button Config tab).
+![Button Config · Timer settings](../images/ui/buttons.png)
 
-![](../images/K3.jpg)
+1. Enter the input number in **Physical**. Zero clears the link. To learn it automatically, enable **Automatically set physical button when pressed**, click the number field and press the button on the controller.
+2. Choose a **Function**. One input can drive several rows. For separate switch commands, use the same physical number with **Toggle switch ON** in one row and **Toggle switch OFF** in another.
+3. Click **Write to device**. Test which logical rows light up as you press and release the button.
 
-1. On the Button Config tab, in the Logical buttons field in the line with the number of the logical button, you must specify the corresponding number of the physical button. (You can find out the number of a specific physical button by pushing it. In the Physical Buttons field, the circle with the number of pressed physical button is highlighted in green)
+Expand **Timer settings** at the bottom. **Debounce timer** filters contact bounce. **Timer 1–3** supply the intervals for the **Delay timer** and **Press timer** columns.
 
-After assigning a logical button and writing the configuration to the controller, you can check its operation. When you press the physical button the line with the description of the logical button will be highlighted in green in accordance with the logic of the button function. one physical button may be binded to any number of logical buttons.
+## Button functions
 
-Debounce time can be set for all buttons (simultaneously) in "Button debounce time" field. In this case, pressing the button shorter than the time specified in this field is not taken into account. Increasing this parameter allows you to avoid repeated operation of the buttons with a single press, if the buttons are of poor quality.
+| Function | Behaviour |
+| --- | --- |
+| **Button normal** | The button stays active while the switch is closed. |
+| **Button toggle** | One press turns the action on, the next turns it off. |
+| **Toggle switch ON/OFF** | Sends a pulse on either transition. **ON** pulses on closing and **OFF** on opening. |
+| **POV** | Use the same POV number for all directions on a hat. **Center** handles the centre contact on hats such as the Alps RKJX. |
+| **Radio button 1–4** | Each group starts with its first button active. Selecting another releases the previous one. These buttons can act as Shift modifiers. |
+| **Sequential button** / **Sequential toggle** | Use one physical number in several rows. Each press advances to the next row and sends a pulse (**button**) or holds it until the next press (**toggle**). |
+| **Encoder A**, **Encoder B** | The two channels of a [rotary encoder](Encoders-connection.md). |
 
+**Invert** swaps the pressed and released states. **Disable** hides the logical button from the game. **Delay timer** delays activation and **Press timer** sets the pulse length.
 
-2. Button function:
-* Button_normal - a normal button;
-* Button_Toggle - toggle button, pressing of physical button inverts the state of the logical button (If the logical button was not pressed, then pressing the physical button will make it pressed until the physical button is pressed again).
+### Shift
 
-Functions for toggle switches:
-* ToggleSwich_OnOff - closing and opening contacts of the toggle switch connected to the physical button generates pressing of the logical button (the time while the logical button remains pressed is set by Press Timer field);
-* ToggleSwich_On - closing contacts of the toggle switch connected to the physical button generates pressing of the logical button (the time while the logical button remains pressed is set by Press Timer field);
-* ToggleSwich_Off - opening contacts of the toggle switch connected to the physical button generates pressing of the logical button (the time while the logical button remains pressed is set by Press Timer field);
+For example, enter logical button 4 in **Shift 1** at the top. Assign physical button 1 to two rows. Leave a dash in **Shift** on the first row and choose **Shift 1** on the second. While button 4 is active, input 1 triggers the second row. Otherwise it triggers the first.
 
-Functions for HAT switches (multi-position buttons/hats):
-* PovX_Down, PovX_Up, PovX_Left, PovX_Right, PovX_Center (where X is the number of the hat) - pressing the direction down/up/left/right of the corresponding hat. PovX_Center is only used for Alps RKJX hats and provides neccesary logic for its operation.
-
-Radio Button Function:
-* RadioButtonX (Where X is the number of the group of radio buttons) - all buttons belonging to one group of radio buttons will work as follows: When you press any of the physical buttons of the group all logical buttons of the group are released and only the logical button associated with the pressed physical button remains pressed. The logical button remains pressed until another physical button from this group is pressed. When the controller is turned on, the first radio button in the list will be turned on. Radio buttons can be used as shift modificators.
-
-* Sequental_Button - sequential switching mode - assigning one physical button to several logical ones with the enumeration function, when the physical button is pressed, the current pressed logical button will be released and the next logical button from the list will be pressed.
-
-* Sequental_Toggle - sequential switching toggle mode - assigning one physical button to several logical ones with the enumeration function, when the physical button is pressed, the current pressed logical button will be released and the next logical button from the list will be latched.
-
-Eco Encoder Features:
-* Encoder_A, Encoder_B - see [Connecting encoders](Encoders-connection.md)
-
-### Additional settings
-There are some additional settings for buttons such as:
-
-* Invert - logical state invesion;
-* Disable - disabling system output for this button;
-* Shift - setting activation modificator (shift);
-* Delay timer - delay before logical button will be pressed after physical button press;
-* Press timer - time while logical button will be latched
-
-
-### 4. Using shift modificators:
-Any logical button can be used as shift modificator. In this case, the logical button to which the shift modificator is assigned will work if two conditions are met: the logical button that is assigned by the shift modificator in the pressed state, and the logical button to which the shift modificator is assigned in the pressed state. If physical button has both logical buttons with shift modificator and without them, then the logical button which has no modificator will work only if shift modificators are not pressed.
-
-### 5. Checking the operation of buttons
-Finally, the operation of the buttons can be checked: 
-(for Windows 10) “Start”, “Settings”, “Devices”, “Devices and Printers” with the right button on the device, “Settings for game control devices”, select the device, “Properties”. 
-For the number of buttons over 32 you can use VKB_Btn Tester program which is available [here](../3rd-party/software/).
-
-
+On Windows, run `joy.cpl` and check the controller properties. For more than 32 buttons, try [VKB Btn Tester](../3rd-party/software/).
 
 [Start page](../README.md) | [Previous level](Buttons-connection.md)
-

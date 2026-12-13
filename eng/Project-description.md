@@ -4,7 +4,11 @@
 
 FreeJoy is a customizable gaming device controller based on the low-cost STM32F103C8 microcontroller. It allows you to create your own HOTAS-systems (sticks, throttles, various expansion panels), pedals, car control systems (steering wheels, pedals, gearbox shifters, etc.) and configure the designed device.
 
-![](../images/main.jpg)
+![FreeJoy · Pin Config](../images/ui/main.png)
+
+Start by [reading and backing up your controller](Saving-and-loading-configuration.md). In **Pin Config**, select your board and match the pins to your wiring. **Current Config** counts inputs and LEDs and dims zero values. Here five rows and four columns give 20 matrix buttons, plus six individual buttons.
+
+Pin colours indicate their functions. Hover over an option to see its purpose and wiring before selecting it. **Pin Info** gives an overview by function. See [tooltips and diagnostics](Advanced-settings.md) for more help.
 
 ## Features:
 
@@ -26,7 +30,7 @@ FreeJoy is a customizable gaming device controller based on the low-cost STM32F1
 
 ## Axes:
 
-![](../images/A2.jpg)
+![Axes Config · X, Y, Z](../images/ui/axes.png)
 
 FreeJoy supports up to 8 axes. Analog inputs (potentiometers, hall sensors) on the A0-A7 terminals, digital sensors (TLE5010/5011, AS5600, MLX90393), or external ADCs (ADS1115 and MCP3201/02/04/08) can be used as sources for the axes. All axes have the following settings:
 
@@ -45,10 +49,9 @@ FreeJoy supports up to 8 axes. Analog inputs (potentiometers, hall sensors) on t
 * Ability to generate button presses in certain axis positions (up to 12 sections).
 * Combined axes functions
 
-
 ## Buttons:
 
-![](../images/B1.jpg)
+![Button Config](../images/ui/matrix.png)
 
 FreeJoy supports up to 128 buttons connected as single buttons (shorting the signal contact to GND or VCC), as a matrix of buttons, via shift registers or through the axis-to-button function. Buttons can be configured as:
 
@@ -64,8 +67,6 @@ FreeJoy supports up to 128 buttons connected as single buttons (shorting the sig
 * Sequential toggle button
 * 5 shift modificators.
 
-
-For setting up your device configurator utility is required. Download [latest release](https://github.com/FreeJoy-Team/FreeJoy/releases) and run the installer.
+Download a [configurator release](https://github.com/FreeJoy-Team/FreeJoyConfiguratorQt/releases) compatible with your firmware.
 
 [Start page](../README.md) | [Previous level](../README.md)
-

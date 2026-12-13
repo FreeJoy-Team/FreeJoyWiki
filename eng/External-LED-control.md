@@ -1,4 +1,3 @@
-
 [Start page](../README.md) | [Previous level](LED-connection.md)
 
 ## External controlled LEDs
@@ -8,10 +7,12 @@ FreeJoy supports controlling up to 24 LEDs from host software using HID reports.
 ### Configuration
 
 To enable external control for a specific LED:
-1. Go to the **LEDs** tab in FreeJoy Configurator.
+1. Go to the **LED/PWM → Mono LEDs** tab in FreeJoy Configurator.
 2. For the desired LED, check the **External** checkbox.
 
-![L3](../images/L3.png)
+![LED/PWM](../images/ui/leds.png)
+
+LED 2 is host-controlled in the screenshot. Click **Write to device**, then click its number to test it. For the Python example below, enable **External** on LEDs 1 and 3.
 
 When the **External** checkbox is checked, the LED will be controlled only by host software.
 

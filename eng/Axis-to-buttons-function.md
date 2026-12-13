@@ -1,22 +1,16 @@
+[Start page](../README.md) | [Back](Axes-connection.md)
 
+# Turn axis positions into buttons
 
+1. Select and calibrate the source in [Axes Config](Axis-configuration.md). The example uses X on A0.
+2. Set **Buttons from axes** and drag the handles below **Raw**. This example uses four zones with boundaries at 0, 64, 128, 192 and 255. You can define up to 12 zones per axis.
 
-[Start page](../README.md) | [Previous level](Buttons-connection.md)
+![Axes Config · Buttons from axes](../images/ui/zones.png)
 
-The Axis to Buttons tab is used to assign generation of button press in certain position of the axis.
+3. Click **Write to device**. Open [Button Config](Buttons-configuration.md) and move the lever through its range. Each zone produces one physical button. Note which numbers light up and map them to logical rows.
 
-![](../images/A3.jpg)
- 
-* You can set the number of intervals for which buttons will be assigne in the left bar.
-* The axis scales are graphically shown in the middle, the minimum axis value on the left, and the maximum on the right. The sliders allow you to specify the limits in which the button will be pressed.
+![Button Config · 1–4](../images/ui/zone-buttons.png)
 
-The corresponding number of physical buttons (for this example 4 pieces) will be added in the Phisical Buttons field of the Button Config tab:
+4. Write the new mappings. Leave **Output** enabled to send both the axis and the buttons to the game. If a button flickers near a boundary, adjust **Timer settings → Axes to buttons timer**.
 
-![](../images/A4.jpg)
- 
-With these settings the logical button 1 will press at the beginning of the axis , logical button 2 a little later , and a logical button 4 at the end . The axis values will also be transmitted to the operating system if "Output" checkbox is checked.
-
-
-
-[Start page](../README.md) | [Previous level](Buttons-connection.md)
-
+[Start page](../README.md) | [Back](Axes-connection.md)

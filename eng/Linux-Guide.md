@@ -1,5 +1,3 @@
-
-
 [Start page](../README.md) | [Previous level](../README.md)
 
 You need the following tools and instruments:
@@ -7,8 +5,7 @@ You need the following tools and instruments:
 USB-UART converter
 * [stm32flash](https://sourceforge.net/p/stm32flash/wiki/Home/)  flash program for STM32 ([Debian](https://packages.debian.org/stm32flash), [Ubuntu](https://packages.ubuntu.org/stm32flash))
 
-* [Latest release](https://github.com/vostrenkov/FreeJoy/releases) of FreeJoy binaries
-
+* [Latest release](https://github.com/FreeJoy-Team/FreeJoy/releases) of FreeJoy binaries
 
 ## Flashing software with USB-UART converter
 
@@ -35,9 +32,8 @@ stm32flash -b 115200 -w build/FreeJoy.bin -v /dev/ttyUSB0
 
 ## Configuration
 
-There is a [FreeJoyConfiguratorQt](https://github.com/FreeJoy-Team/FreeJoyConfiguratorQt) tool for Windows/Linux. Linux games (ubuntu, others not tested) need at least 1 logical button and X Y axes with enabled output. Otherwise, the games will not see the controller.
+See the [Linux installation instructions](https://github.com/FreeJoy-Team/FreeJoyConfiguratorQt#installation) for USB permissions. If a game does not recognise the controller, try enabling X and Y output and mapping a logical button. Then [write the configuration](Saving-and-loading-configuration.md).
 
-You may want to build the project yourself. In this case you need the [arm-toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) ([Debian](https://packages.debian.org/gcc-arm-none-eabi), [Ubuntu](https://packages.ubuntu.com/gcc-arm-none-eabi)) and `make` to do so. Detailed instructions for building are placed in /armgcc folder of the project.
+To build the controller firmware yourself, use the FreeJoy firmware repository. In this case you need the [arm-toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) ([Debian](https://packages.debian.org/gcc-arm-none-eabi), [Ubuntu](https://packages.ubuntu.com/gcc-arm-none-eabi)) and `make` to do so. Detailed instructions for building are placed in /armgcc folder of the project.
 
 [Start page](../README.md) | [Previous level](../README.md)
-

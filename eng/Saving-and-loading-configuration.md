@@ -1,25 +1,23 @@
+[Start page](../README.md)
 
+# Profiles and controller settings
 
-[Start page](../README.md) | [Previous level](../README.md)
+![Controller in the top bar and profiles in the sidebar](../images/ui/main.png)
 
-The device configuration can be saved and loaded from a file. The configuration can be read and written to the device, you can also clear the configuration and reset it to the default settings. To do this, use the buttons located on the left side of the configurator.
+## Back up the current settings first
 
-## Saving the configuration to file
-To save the device configuration to a file, click the "Save Config to File" button. Select the folder to save, specify the file name and click "Save". The saved file has an XML extension and can be opened with any XML editor.
+1. Connect the controller, select it in the top bar and click **Read from device**. This replaces the contents of the editor with the controller’s settings.
+2. Under **Configuration files** in the sidebar, click **Save** (Ctrl+S / ⌘S). Save a backup as `original.cfg`.
+3. Edit the settings and click **Write to device**. This sends the entire configuration to the selected controller. Test the result in your game.
 
-## Loading configuration from file
+After a successful read, **Write to device** turns turquoise when the editor differs from the controller. It returns to its normal colour after a successful write or when you undo all changes. Read again after switching devices. Until then, a neutral button tells you nothing about whether the settings match.
 
-To load a configuration from a file, click the "Load Config from File" button. Select the file to upload and click "Open." The configuration will be loaded into the program.
+## One profile per game
 
-**Attention! Downloading a configuration file modified by third-party programs can lead to unpredictable device behavior! **
+Save the settings under the game’s name. The folder icon selects the directory for the profile list. Choosing a profile or using **Open** (Ctrl+O / ⌘O) immediately replaces the editor contents. Save unfinished edits before switching.
 
-**Attention! Configuration files are not backward compatible! Do not use configuration files created in an earlier version! **
+**Reset All** restores defaults in the editor after confirmation. Opening, saving or resetting a profile leaves the controller unchanged. To apply a profile or restore a backup, check the selected device and click **Write to device**.
 
-## Read and write configuration to device
+Use compatible firmware and configurator versions. Keep the original file when migrating between versions. Check the pin assignments before writing another controller’s profile.
 
-To read the configuration from the device, use the "Read Config from Device" button, and to write - "Write Config to Device".
-
-Clearing the configuration and resetting the default settings is done with the buttons "Reset All Pins" and "Set Default Config", respectively.
-
-[Start page](../README.md) | [Previous level](../README.md)
-
+[Start page](../README.md)

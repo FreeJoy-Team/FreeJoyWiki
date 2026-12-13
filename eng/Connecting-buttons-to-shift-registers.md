@@ -1,6 +1,3 @@
-
-
-
 [Start page](../README.md) | [Previous level](Buttons-connection.md)
 
 # Connecting buttons to shift registers using the shift register 74HC165 as an example
@@ -16,9 +13,9 @@ PCB for shift registers may be bought pre-made or made by yourself. Purchased sh
 Files for DIY shift registers board may be found here:
 https://github.com/FreeJoy-Team/FreeJoyWiki/blob/master/3rd-party/hardware/MMJoy2_74HC165.lay6
 
-* ShiftReg_CLK - may be common or individual for all shift registers chains
-* ShiftReg_DATA - individual for each chain of shift registers (Here, the second chain of shift registers is connected to pins A7, A6)
-* ShiftReg_LATCH - may be common or individual for all shift registers chains
+* ShiftReg CLK - may be common or individual for all shift registers chains
+* ShiftReg DATA - individual for each chain of shift registers (Here, the second chain of shift registers is connected to pins A7, A6)
+* ShiftReg LATCH - may be common or individual for all shift registers chains
 
 It is recommended to connect shift registers VCC to +3.3V.
 
@@ -26,9 +23,9 @@ Different boards and shift registers have different pin names. See the table bel
 
 | Name in configurator | 74HC165 pin | CD4021 pin | Alternative pin names |
 |---------------------|------------------|-----------------|---------------|
-|    ShiftReg_CLK     |       CLK        |      CLOCK      |     SCK               |
-|    ShiftReg_DATA    |        Qh        |        Q8       |     DATA/SERIAL_OUT/OUT |
-|    ShiftReg_LATCH   |       SH/LD      | PAR/SER CONTROL |     LATCH             |
+|    ShiftReg CLK     |       CLK        |      CLOCK      |     SCK               |
+|    ShiftReg DATA    |        Qh        |        Q8       |     DATA/SERIAL_OUT/OUT |
+|    ShiftReg LATCH   |       SH/LD      | PAR/SER CONTROL |     LATCH             |
 |         3.3V        |        VCC       |       VDD       |     5V/V+  |
 |         GND         |        GND       |       VSS       |     V-        |
 |    -------------    |        SER       |  SERIAL IN      |     INPUT/DATA_IN/IN |
@@ -36,7 +33,9 @@ Different boards and shift registers have different pin names. See the table bel
 
 ## Assigning the number of shift registers.
 
-![](../images/S2.jpg)
+![Shift Registers](../images/ui/registers.png)
+
+In **Shift Registers**, check Latch, CLK and Data. Enter the number of inputs in **Button count**. Both chains in this example use A3 for CLK. Set 24 inputs for the first chain and 8 for the second. Check **Registers count** and click **Write to device**.
 
 Here 3 shift registers are connected to contacts A4, A5, one to contacts A6, A7. We set the number of physical buttons (the number of shift registers * 8). PullUp and PullDown - type of connection of buttons to the shift register. If you connected the shift register and all buttons in the pressed state on the Button Config tab when no buttons are pressed, then you need to change the type from PullUp to PullDown (or vice versa).
 
@@ -46,7 +45,4 @@ There are 74HC165 and CD4021 shift registers are supported. Both chips are avail
 
 All types of switches (buttons, toggle switches, encoders, etc.) can be connected to shift registers. Their setting is similar to [connecting buttons directly to the controller](Connecting-buttons-directly-to-controller.md)
 
-
-
 [Start page](../README.md) | [Previous level](Buttons-connection.md)
-

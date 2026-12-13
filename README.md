@@ -2,6 +2,8 @@
 
 ## English guide
 
+[Controller and profiles](eng/Saving-and-loading-configuration.md) · [Button Config](eng/Buttons-configuration.md) · [Axes and curves](eng/Axis-configuration.md) · [Addressable LEDs](eng/ARGB-LED-configuration.md) · [Tooltips and diagnostics](eng/Advanced-settings.md)
+
 * [Project description](eng/Project-description.md)
 * [Required software](eng/Required-software.md)
 * [Flashing firmware](eng/Flashing-firmware.md)
@@ -16,6 +18,8 @@
 
 ## Инструкция на русском
 
+[Устройство и профили](rus/Загрузка-и-сохранение-конфигурации.md) · [Настройка кнопок](rus/Настройка-кнопок.md) · [Оси и кривые](rus/Настройка-осей.md) · [Адресные светодиоды](rus/Подключение-ARGB-светодиодов.md) · [Подсказки и диагностика](rus/Продвинутые-настройки.md)
+
 * [Описание проекта](rus/Описание-проекта.md)
 * [Необходимое ПО](rus/Необходимое-ПО.md)
 * [Прошивка контроллера](rus/Прошивка-контроллера.md)
@@ -29,6 +33,8 @@
 * [Таблица мапинга](rus/Таблица-мапинга.md)
 
 ## 简体中文指南
+
+[设备和配置文件](chs/保存和读取配置.md) · [按键配置](chs/按键配置.md) · [轴与曲线](chs/轴的配置.md) · [可寻址 LED](chs/ARGB-LED的连接.md) · [提示和诊断](chs/高级设置.md)
 
 ### 关于FreeJoy
 
@@ -46,14 +52,13 @@
 ### 硬件配置
 
 * [配置轴](chs/轴的连接.md)
-* [配置按钮](chs/按键配置.md)
+* [配置按钮](chs/按键的连接.md)
 * [配置LED](chs/LED的连接.md)
 
 ### 更多
 
 * [保存和读取配置](chs/保存和读取配置.md)
 * [高级设置](chs/高级设置.md)
-
 
 ### References
 

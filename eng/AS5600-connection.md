@@ -1,6 +1,3 @@
-
-
-
 [Start page](../README.md) | [Previous level](Axes-connection.md)
 
 The AS5600 is a digital single-channel hall sensor. It works on the I2C interface, and can also be used as an analog Hall sensor. The sensor can be purchased already soldered on the board (one of the board options is shown in the figure below). The sensor can be powered from both 5V and 3.3 V, so it is necessary to check whether the sensor power is properly diluted on the board. To do this you must check the connection between 1 and 2 contacts of the chip (as shown in the figure below, the first is the pin near the key pressed point on the body of the chip). If the resistance is large these pins should be shorted manually.
@@ -20,7 +17,7 @@ Installing a magnet for the sensor is similar to [installing magnets for TLE5010
 
 The cost of the AS5600 sensors is comparable to Hall Sensors. They can be used to control the most important axes of the controller, which are often used in simulators, and when the highest accuracy of the readings is needed. The life of the AS5600 sensors is almost unlimited, since they are contactless, just like Hall sensors. Their accuracy is slightly lower than the TLE5011 sensors.
 
-The subsequent axis setup is described in the section [Axis Setup] (Axis-configuration.md)
+The subsequent axis setup is described in the section [Axis Setup](Axis-configuration.md)
 
 ### Connecting the AS5600 as an analog sensor
 
@@ -54,7 +51,4 @@ The AS6500 allows you to reprogram the angle of rotation of the magnet, so that 
 
 10. The DIR input should remain shorted to ground or power after calibration like described at step 2.
 
-
-
 [Start page](../README.md) | [Previous level](Axes-connection.md)
-

@@ -1,5 +1,3 @@
-
-
 [开始页](../README.md) | [上一页](./LED的连接.md) | [English](../eng/Mono-LED-configuration.md)
 
 ## 单色LED的连接
@@ -12,12 +10,12 @@
 
 可以用LEDs的亮灭映射逻辑按键的状态。这样，你可以使得LED根据按键的状态改变亮灭状态：
 
-![L3](../images/L3.jpg)
+![Mono LEDs](../images/ui/leds.png)
 
-在图中，在右边的“LED”区域可以进行单色LEDs的分配。
+在 **Pin Config** 中分配 **LED Single** 或 LED 矩阵的行和列。在 **LED/PWM → Mono LEDs** 中设置每行的输入源，然后点击 **Write to device**。
 
-- No. - LED的编号；
-- Input No. - 分配给该LED的逻辑按键编号；
-- Function - LED对应按键的状态（正常或者相反）。
+* **Input №** 指定逻辑按键编号。**Function** 可以反转状态。
+* **[External](外部控制LED.md)** 交由电脑控制（图中为 LED 2）。
+* **Timer** 启用闪烁。LED 3 使用 **Timer 1**。修改间隔会影响所有使用同一定时器的行。
 
 [开始页](../README.md) | [上一页](./LED的连接.md) | [English](../eng/Mono-LED-configuration.md)

@@ -1,41 +1,27 @@
+[Start page](../README.md)
 
+# Advanced Settings
 
-[Start page](../README.md) | [Previous level](../README.md)
+![Advanced Settings in FreeJoy](../images/ui/settings.png)
 
-Additional settings are located on the Advanced settings tab:
+## Interface and tooltips
 
-![](../images/advanced_tab.jpg)
+Choose English, Russian, German or Simplified Chinese in **Languages**. If some labels retain the previous language, save your profile and click **Restart**.
 
-## HID Settings:
+Under **Application settings**, switch between light and dark themes and adjust the font size. Clear **Show tooltips** to hide hover help throughout the app. It takes effect immediately and persists after restarting. These preferences stay on this computer.
 
-* VID - The VID ID of the USB device;
-* PID - The PID ID of the USB device. If your system uses more than one FreeJoy device, it is recommended to assign different PIDs for them;
-* USB exchange period - the time between the serial sending of two data packets from the controller to the PC via USB.
+## USB settings and firmware
 
-## Firmware Flasher
+**Device USB name** sets the controller name. **USB exchange period** sets the time between controller reports in milliseconds. Use **Write to device** to apply changes.
 
-For more information about downloading firmware via the configurator see link below:
+**VID** and **PID** identify the vendor and product. Keep the defaults unless you need different IDs. Unsuitable IDs may prevent detection and require reflashing. On Windows, **Remove name** clears the cached name for the selected VID/PID pair.
 
-* [Firmware Loader] (Firmware-flasher.md)
+[Back up the controller](Saving-and-loading-configuration.md) before [updating over USB](Firmware-flasher.md).
 
-## Styles
+## Diagnostics
 
-It is possible to set one of several color styles for the configurator program:
+Click the terminal icon at the bottom left to see application messages, logical button presses and releases, packet count and timing. Drag the divider above the panel to adjust its height. The app remembers the size.
 
-* Default (Gray)
-* White
-* Dark 
+![Diagnostics panel](../images/ui/debug.png)
 
-## Languages
-
-The configurator program supports switching interface languages. The following languages are currently supported:
-
-* Russian
-* English
-
-# Other settings
-
-In this section you can change the font size of the application, as well as set the check mark for loading the default config at startup
-
-[Start page](../README.md) | [Previous level](../README.md)
-
+[Start page](../README.md)

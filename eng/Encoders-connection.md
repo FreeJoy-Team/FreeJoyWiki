@@ -1,13 +1,10 @@
-
-
-
 [Start page](../README.md) | [Previous level](Buttons-connection.md)
 
 # Encoders connection:
 
 It is possible to connect up to 15 low-resolution encoders and 1 high-resolution to FreeJoy controller.
 
-High-resolution encoders should be connecter to A8 and A9 pins of the controller as "Fast_Encoder".
+High-resolution encoders should be connecter to A8 and A9 pins of the controller as "Fast Encoder".
 
 Incremental encoders such as the PEC11R encoder can be connected as low-resolution encoders through buttons pins. Encoders of this production line differ in resolutions (12, 18, 24 pulses per revolution) can be produced with detentions (tactile change in the rotation force of the knob) and without them and can have either do not have a button to press.
 
@@ -15,20 +12,24 @@ The options for connecting low-resolution encoders with a button are shown in th
 
 ![](../images/E1.jpg)
 
-Here, the E1 encoder is connected to the button matrix, the E2 and E3 encoders use the low (Button_Gnd) and high (Button_Vcc) voltage levels as the signal type respectively. Also encoders can be connected to [shift registers](Connecting-buttons-to-shift-registers.md).
+Here, the E1 encoder is connected to the button matrix, the E2 and E3 encoders use the low (Button to Gnd) and high (Button to Vcc) voltage levels as the signal type respectively. Also encoders can be connected to [shift registers](Connecting-buttons-to-shift-registers.md).
 
-![](../images/E2.jpg)
+## Encoder setup
 
-Assignation:
-* Logical button 1 - physical 1 (type Encoder_А) (Encoder channel A).
-* Logical button 2 - physical 2 (type Encoder_B) (Encoder channel B).
-* Logical button 3 - physical 3 (Button_Normal) (Encoder button).
+In [Button Config](Buttons-configuration.md), assign **Encoder A** and **Encoder B** to inputs 1 and 2. Use a separate **Button normal** row for the push switch (input 3 here).
 
-Next, you need to check the operation of the encoder on the same tab of the configurator. When the encoder rotates in one direction, button 1 is pressed, when encoder rotates in other direction button 2 is pressed. Pressing on the encoder will trigger button 3. If necessary, adjust the [Encoder press time](Advanced-settings.md). Recommended values are less than 50 ms. The default is 10 ms.
+![Button Config · Encoder A / B](../images/ui/encoder-buttons.png)
 
-Further the encoders can be used as standalone buttons, or as a source for axes.
+In **Encoders**, check the input pair and choose **Encoder type**. Write to the device. Opposite directions should trigger different logical buttons. If the game misses steps, increase **Button Config → Timer settings → Encoder press timer**. Reduce it if pulses merge.
 
+![Encoders](../images/ui/encoders.png)
 
+To [drive an axis](Axis-configuration.md), set **Axis source** to **Encoder** and select encoder 1–15 in the extended settings. The fast encoder on A8 and A9 uses number 0 and drives an axis only.
 
-[Start page](../README.md) | [Previous level](Buttons-connection.md)
+### Fast encoder as a steering axis
 
+![Axes Config · Encoder 0](../images/ui/encoder-axis.png)
+
+This separate example uses A8 and A9 as **Fast Encoder** and logical button 1 as a centring switch. In **Axes Config**, select **Encoder**, check **Show extended settings** and set **Chanel/Encoder** to 0. Assign **Button 1** to the logical button and select **Center**. The example uses limits of −750 and +750. Measure the actual travel for your encoder and gearing. Write the settings, put the wheel at neutral and press the centring switch.
+
+[Back to buttons](Buttons-connection.md)

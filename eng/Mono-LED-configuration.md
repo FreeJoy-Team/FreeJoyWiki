@@ -1,5 +1,3 @@
-
-
 [Start page](../README.md) | [Previous level](LED-connection.md)
 
 ## Mono LEDs connection
@@ -12,14 +10,12 @@ If you plan to turn on high-power LEDs, then you need to use the amplifier schem
 
 The switching on of the LEDs can be mapped to the state of the logic button. In this case, you can additionally make the LED invert relative to the button state:
 
-![L3](../images/L3.png)
+![Mono LEDs](../images/ui/leds.png)
 
-In the figure, the right side of the LED tab is responsible for the assignment of single-color LEDs.
+Assign **LED Single** or LED matrix rows and columns in **Pin Config**. In **LED/PWM → Mono LEDs**, choose a source for each row and click **Write to device**.
 
-- No. - LED number;
-- Input No. - the number of the logical button assigned to the LED;
-- External - if checked, the LED is controlled externally via host software (see [External controlled LEDs](External-LED-control.md));
-- Function - the state of the LED relative to the button state (normal or inverted)
+* **Input №** selects a logical button. **Function** can invert its state.
+* **[External](External-LED-control.md)** gives control to the computer (LED 2).
+* **Timer** enables blinking. LED 3 uses **Timer 1**. Changing its interval affects every row using that timer.
 
 [Start page](../README.md) | [Previous level](LED-connection.md)
-
